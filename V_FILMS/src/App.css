@@ -1,0 +1,216 @@
+/* --- Default Vite styles --- */
+#root {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 2rem;
+  text-align: center;
+}
+
+.logo {
+  height: 6em;
+  padding: 1.5em;
+  will-change: filter;
+  transition: filter 300ms;
+}
+
+.logo:hover {
+  filter: drop-shadow(0 0 2em #646cffaa);
+}
+
+.logo.react:hover {
+  filter: drop-shadow(0 0 2em #61dafbaa);
+}
+
+@keyframes logo-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  a:nth-of-type(2) .logo {
+    animation: logo-spin infinite 20s linear;
+  }
+}
+
+.card {
+  padding: 2em;
+}
+
+.read-the-docs {
+  color: #888;
+}
+
+/* --- Custom VFilms + Mandala Section --- */
+.container {
+  position: relative;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #fef8f8;
+  overflow: hidden;
+}
+
+/* Mandala background aligned slightly left behind "V" */
+.mandala-bg {
+  position: absolute;
+  left: 32%; /* Adjust this to shift mandala horizontally */
+  top: 50%;
+  transform: translate(-50%, -50%);
+  background-image: url("/mandala.png"); /* Replace with correct mandala image path */
+  background-repeat: no-repeat;
+  background-size: 300px;
+  opacity: 0.25;
+  width: 300px;
+  height: 300px;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* VFilms text */
+.vfilms-logo {
+  font-size: 80px;
+  font-weight: 600;
+  color: #333;
+  z-index: 1;
+  position: relative;
+  font-family: "Poppins", sans-serif;
+}
+
+/* Red 'V' */
+.vfilms-logo .v {
+  color: #e74c3c;
+  font-size: 90px;
+}
+
+/* Optional: Smooth fade-in */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.vfilms-logo {
+  animation: fadeIn 1s ease-in-out forwards;
+}
+
+/* -- Mandala decorative background -- */
+.mandala-bg {
+  position: absolute;
+  left: 10%;               /* move mandala further left */
+  top: 50%;                /* vertically centered */
+  width: 450px;            /* size – tweak if needed */
+  height: 450px;
+  background-image: url("/mandala.png"); /* correct path */
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+  opacity: 0.85;           /* visible but not overpowering */
+  transform: translateY(-50%); /* only vertical centering, not horizontal */
+  z-index: 5;
+  pointer-events: none;
+}
+
+
+/* ensure main content sits above the mandala */
+main.relative, .main.relative, .hero-wrapper, .contact-wrapper {
+  z-index: 20; /* keeps hero & form clearly above the mandala */
+  position: relative; /* safeguard: ensure it creates stacking context */
+}
+
+/* ensure navigation stays top */
+header, .navigation, .nav {
+  z-index: 50 !important;
+  position: relative; /* keep existing fixed behavior if used */
+}
+
+/* small responsive adjustments: reduce mandala on narrow screens */
+@media (max-width: 768px) {
+  .mandala-bg {
+    left: 18%;
+    top: 40%;
+    width: 260px;
+    height: 260px;
+    opacity: 0.6;
+  }
+}
+
+
+
+/* contact form */
+/* Contact section decorative helpers */
+.contact-texture {
+  z-index: 0;
+  background-color: transparent;
+  mix-blend-mode: normal;
+}
+
+/* Bottom-left big mandala — shows large artwork cropped at section bottom-left */
+.contact-mandala-bl {
+  left: 0;
+  bottom: 0;
+  width: 56vw;          /* big and responsive */
+  max-width: 980px;     /* cap so it doesn't grow too large on very wide screens */
+  height: auto;
+  aspect-ratio: 1 / 1;
+  z-index: 0;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+/* Top-right subtle mandala */
+.contact-mandala-tr {
+  right: 0;
+  top: 0;
+  width: 38vw;
+  max-width: 520px;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  z-index: 0;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+/* Ensure main content overlays decorations */
+#contact .container,
+#contact .container * {
+  position: relative;
+  z-index: 10; /* ensures text and form stay above mandalas */
+}
+
+/* Mobile adjustments */
+@media (max-width: 1024px) {
+  .contact-mandala-bl {
+    width: 68vw;
+    transform: translateX(-10%) translateY(6%);
+    opacity: 0.9;
+  }
+  .contact-mandala-tr {
+    width: 46vw;
+    transform: translateX(30%) translateY(-18%);
+    opacity: 0.45;
+  }
+}
+
+@media (max-width: 640px) {
+  .contact-mandala-bl {
+    width: 120vw; /* let it be very wide but mostly off-screen */
+    transform: translateX(-30%) translateY(20%);
+    opacity: 0.85;
+  }
+  .contact-mandala-tr {
+    display: none; /* hide top-right on very small screens for readability */
+  }
+  .contact-texture {
+    opacity: 0.08;
+  }
+}
